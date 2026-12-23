@@ -1,0 +1,131 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== GLOBAL HELPERS ====================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidCharacterId(cid) {
+      return cid is string && cid in [
+        'mang_ujang',
+        'ceu_entin',
+        'pa_guru',
+        'neng_lilis',
+        'jang_asep',
+        'nini_iroh'
+      ];
+    }
+
+    function isValidConversation(data) {
+      return (
+        data.ownerId is string &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        isValidCharacterId(data.characterId) &&
+        data.question is string && data.question.size() >= 1 && data.question.size() <= 160 &&
+        data.correct is string && data.correct.size() >= 1 && data.correct.size() <= 120 &&
+        data.wrong1 is string && data.wrong1.size() >= 1 && data.wrong1.size() <= 120 &&
+        data.wrong2 is string && data.wrong2.size() >= 1 && data.wrong2.size() <= 120 &&
+        data.meaning is string && data.meaning.size() >= 1 && data.meaning.size() <= 200 &&
+        data.isCore is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp
+      );
+    }
+
+    // ==================== CONVERSATIONS PER CHARACTER ====================
+    match /users/{userId}/conversations/{conversationId} {
+      allow get: if isSignedIn()
+        && isOwner(userId)
+        && isValidId(conversationId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isSignedIn()
+        && isOwner(userId)
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && incoming().keys().hasAll([
+          'ownerId',
+          'characterId',
+          'question',
+          'correct',
+          'wrong1',
+          'wrong2',
+          'meaning',
+          'isCore',
+          'createdAt',
+          'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'ownerId',
+          'characterId',
+          'question',
+          'correct',
+          'wrong1',
+          'wrong2',
+          'meaning',
+          'isCore',
+          'createdAt',
+          'updatedAt'
+        ])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && existing().ownerId == request.auth.uid
+        && (
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'characterId',
+            'question',
+            'correct',
+            'wrong1',
+            'wrong2',
+            'meaning',
+            'isCore',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isOwner(userId)
+        && isValidId(conversationId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

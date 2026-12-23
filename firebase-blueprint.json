@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A Sundanese conversation card assigned to one of the six village characters.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner who manages this conversation database.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "characterId": {
+          "type": "string",
+          "description": "Identifier of the Sundanese village character matched to this conversation.",
+          "enum": [
+            "mang_ujang",
+            "ceu_entin",
+            "pa_guru",
+            "neng_lilis",
+            "jang_asep",
+            "nini_iroh"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "description": "Sundanese prompt or question spoken by the character.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "correct": {
+          "type": "string",
+          "description": "Correct Sundanese response.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "wrong1": {
+          "type": "string",
+          "description": "First distractor answer in Sundanese.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "wrong2": {
+          "type": "string",
+          "description": "Second distractor answer in Sundanese.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "meaning": {
+          "type": "string",
+          "description": "Indonesian translation or meaning of the conversation.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "isCore": {
+          "type": "boolean",
+          "description": "Whether this item belongs to the 10 built-in core conversations."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the conversation was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the conversation was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "characterId",
+        "question",
+        "correct",
+        "wrong1",
+        "wrong2",
+        "meaning",
+        "isCore",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "Owner-scoped database of Sundanese conversations matched to the six village characters."
+    }
+  }
+}

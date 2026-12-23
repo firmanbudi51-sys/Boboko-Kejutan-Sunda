@@ -1,0 +1,499 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: #2b1d12;
+    background-color: #dcf2c9;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 82% 8%, rgba(255, 244, 180, 0.72) 0%, rgba(255, 244, 180, 0) 34%),
+      linear-gradient(180deg, #b8e6ff 0%, #ddf3d5 32%, #a8d87b 62%, #6da847 100%);
+    background-attachment: fixed;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+/* ==================== MOTIF ANYAMAN BAMBU (BILIK SUNDA) ==================== */
+.bamboo-weave {
+  background-color: #d6ad6e;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(133, 88, 34, 0.24) 0px,
+      rgba(133, 88, 34, 0.24) 6px,
+      transparent 6px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 238, 198, 0.34) 0px,
+      rgba(255, 238, 198, 0.34) 6px,
+      rgba(161, 114, 52, 0.22) 6px,
+      rgba(161, 114, 52, 0.22) 14px
+    );
+}
+
+.bamboo-weave-dark {
+  background-color: #b48447;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(79, 47, 15, 0.34) 0px,
+      rgba(79, 47, 15, 0.34) 5px,
+      transparent 5px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(245, 214, 158, 0.25) 0px,
+      rgba(245, 214, 158, 0.25) 5px,
+      rgba(92, 58, 22, 0.26) 5px,
+      rgba(92, 58, 22, 0.26) 12px
+    );
+}
+
+.bamboo-weave-gold {
+  background-color: #f3c84d;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(180, 108, 8, 0.26) 0px,
+      rgba(180, 108, 8, 0.26) 6px,
+      transparent 6px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 250, 205, 0.5) 0px,
+      rgba(255, 250, 205, 0.5) 6px,
+      rgba(202, 138, 4, 0.24) 6px,
+      rgba(202, 138, 4, 0.24) 14px
+    );
+}
+
+.bamboo-deck-surface {
+  background-color: #d9b274;
+  background-image:
+    linear-gradient(180deg, rgba(255, 245, 220, 0.42) 0%, rgba(164, 114, 52, 0.14) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(104, 66, 22, 0.18) 0px,
+      rgba(104, 66, 22, 0.18) 2px,
+      transparent 2px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(128, 84, 30, 0.1) 0px,
+      rgba(128, 84, 30, 0.1) 1px,
+      transparent 1px,
+      transparent 10px
+    );
+}
+
+.sawah-stripe {
+  background-image: repeating-linear-gradient(
+    -18deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 8px,
+    transparent 8px,
+    transparent 24px
+  );
+}
+
+.lontar-paper {
+  background-color: #f0d8a1;
+  background-image:
+    linear-gradient(180deg, rgba(255, 248, 224, 0.55) 0%, rgba(191, 146, 74, 0.25) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(128, 84, 30, 0.12) 0px,
+      rgba(128, 84, 30, 0.12) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+
+/* ==================== 3D STAGE & PEDESTAL ==================== */
+.stage-perspective {
+  perspective: 1100px;
+}
+
+.stage-board {
+  transform-style: preserve-3d;
+  transform: rotateX(5deg);
+  box-shadow:
+    0 18px 0 #7b5228,
+    0 24px 38px rgba(34, 60, 19, 0.34);
+}
+
+@media (min-width: 768px) {
+  .stage-board {
+    transform: rotateX(7deg);
+    box-shadow:
+      0 22px 0 #7b5228,
+      0 32px 52px rgba(34, 60, 19, 0.38);
+  }
+}
+
+.slot-3d {
+  transform-style: preserve-3d;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 8px 0 #8a5e2d,
+    0 14px 22px rgba(42, 29, 14, 0.24);
+}
+
+.slot-3d:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 0 #8a5e2d,
+    0 20px 26px rgba(42, 29, 14, 0.28);
+}
+
+.slot-3d:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 5px 0 #8a5e2d,
+    0 8px 12px rgba(42, 29, 14, 0.22);
+}
+
+.slot-3d-gold {
+  box-shadow:
+    0 8px 0 #a16207,
+    0 14px 28px rgba(202, 138, 4, 0.42),
+    0 0 0 2px rgba(254, 240, 138, 0.85) inset;
+}
+
+.slot-3d-gold:hover {
+  box-shadow:
+    0 12px 0 #a16207,
+    0 22px 34px rgba(202, 138, 4, 0.52),
+    0 0 0 2px rgba(254, 240, 138, 0.95) inset;
+}
+
+.slot-3d-empty {
+  box-shadow:
+    inset 0 4px 10px rgba(72, 48, 21, 0.26),
+    0 1px 0 rgba(255, 245, 222, 0.65);
+}
+
+.btn-3d-primary {
+  box-shadow:
+    0 6px 0 #8a3212,
+    0 12px 24px rgba(138, 50, 18, 0.32);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-3d-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 #8a3212,
+    0 16px 28px rgba(138, 50, 18, 0.36);
+}
+
+.btn-3d-primary:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #8a3212,
+    0 4px 10px rgba(138, 50, 18, 0.25);
+}
+
+.btn-3d-primary:disabled {
+  box-shadow: 0 4px 0 #6e6357;
+}
+
+/* ==================== BOBOKO 3D BASKET ==================== */
+.boboko-scene {
+  position: relative;
+  width: 96px;
+  height: 92px;
+  transform-style: preserve-3d;
+}
+
+.boboko-shadow {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 74px;
+  height: 16px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(46, 29, 10, 0.42) 0%, rgba(46, 29, 10, 0) 72%);
+  transform: translateX(-50%);
+}
+
+.boboko-base {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 60px;
+  height: 12px;
+  border-radius: 6px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #8c5c26 0%, #5e3b14 100%);
+  border: 2px solid #4a2d10;
+}
+
+.boboko-body {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  width: 78px;
+  height: 50px;
+  transform: translateX(-50%);
+  border-radius: 18px 18px 28px 28px;
+  background-color: #d7a65c;
+  background-image:
+    linear-gradient(90deg, rgba(66, 38, 12, 0.34) 0%, rgba(255, 240, 200, 0.28) 28%, rgba(255, 244, 214, 0.38) 46%, rgba(92, 54, 18, 0.38) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(120, 72, 20, 0.34) 0px,
+      rgba(120, 72, 20, 0.34) 5px,
+      transparent 5px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 232, 180, 0.38) 0px,
+      rgba(255, 232, 180, 0.38) 5px,
+      rgba(146, 94, 34, 0.26) 5px,
+      rgba(146, 94, 34, 0.26) 10px
+    );
+  border: 2.5px solid #5a3816;
+  box-shadow: inset 0 -10px 14px rgba(74, 42, 12, 0.32);
+}
+
+.boboko-rim {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 88px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #b87e35 0%, #7d4f1c 100%);
+  border: 2.5px solid #4a2d10;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 228, 173, 0.45),
+    0 3px 4px rgba(48, 28, 10, 0.28);
+}
+
+.boboko-rim::after {
+  content: "";
+  position: absolute;
+  inset: 4px 8px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, #3b220b 0%, #633c16 80%);
+}
+
+.boboko-lid {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 78px;
+  height: 24px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background-color: #e2b870;
+  background-image:
+    radial-gradient(ellipse at 35% 30%, rgba(255, 248, 224, 0.65) 0%, rgba(255, 248, 224, 0) 55%),
+    repeating-linear-gradient(
+      60deg,
+      rgba(130, 82, 28, 0.25) 0px,
+      rgba(130, 82, 28, 0.25) 4px,
+      transparent 4px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(130, 82, 28, 0.18) 0px,
+      rgba(130, 82, 28, 0.18) 4px,
+      transparent 4px,
+      transparent 9px
+    );
+  border: 2.5px solid #5a3816;
+  box-shadow: 0 3px 0 rgba(74, 45, 16, 0.45);
+}
+
+.boboko-knob {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 18px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #f3cd85 0%, #9a6525 100%);
+  border: 2px solid #4a2d10;
+}
+
+.boboko-ribbon {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  width: 82px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #991b1b 100%);
+  border-top: 1px solid rgba(254, 202, 202, 0.55);
+  border-bottom: 1px solid rgba(69, 10, 10, 0.6);
+}
+
+.boboko-ready-glow {
+  box-shadow:
+    0 0 0 6px rgba(250, 204, 21, 0.28),
+    0 0 26px rgba(250, 204, 21, 0.72);
+}
+
+/* ==================== ANIMATIONS (COMPOSITOR ONLY) ==================== */
+@keyframes boboko-ready-hop {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  20% { transform: translateY(-7px) rotate(-4deg) scale(1.03); }
+  40% { transform: translateY(0) rotate(4deg) scale(1); }
+  60% { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+  80% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes boboko-open-wobble {
+  0% { transform: scale(1) rotate(0deg); }
+  12% { transform: scale(1.04) rotate(-11deg); }
+  25% { transform: scale(1.09) rotate(11deg); }
+  38% { transform: scale(1.16) rotate(-13deg); }
+  50% { transform: scale(1.24) rotate(12deg); }
+  64% { transform: scale(1.36) rotate(-7deg); }
+  78% { transform: scale(1.52) rotate(5deg); opacity: 1; }
+  90% { transform: scale(1.75) rotate(0deg); opacity: 0.92; }
+  100% { transform: scale(2.05) rotate(0deg); opacity: 0; }
+}
+
+@keyframes lid-pop {
+  0%, 62% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+  78% { transform: translateX(-50%) translateY(-18px) rotate(-12deg); }
+  100% { transform: translateX(-50%) translateY(-46px) rotate(-28deg); opacity: 0; }
+}
+
+@keyframes character-pop {
+  0% { transform: scale(0.15) translateY(24px); opacity: 0; }
+  58% { transform: scale(1.16) translateY(-8px); opacity: 1; }
+  82% { transform: scale(0.96) translateY(2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes character-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes coin-float-up {
+  0% { transform: translate(-50%, 6px) scale(0.85); opacity: 0; }
+  18% { transform: translate(-50%, -6px) scale(1.08); opacity: 1; }
+  100% { transform: translate(-50%, -44px) scale(0.96); opacity: 0; }
+}
+
+@keyframes confetti-burst {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(0.65);
+    opacity: 0;
+  }
+}
+
+@keyframes modal-rise {
+  0% { transform: translateY(28px) scale(0.96); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes cloud-drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(18px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes gold-shimmer {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 0.95; transform: scale(1.06); }
+}
+
+@keyframes boboko-pulse-ring {
+  0% { transform: scale(0.88); opacity: 0.7; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+
+.animate-boboko-ready {
+  animation: boboko-ready-hop 1.4s ease-in-out infinite;
+}
+
+.animate-boboko-opening {
+  animation: boboko-open-wobble 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-boboko-opening .boboko-lid {
+  animation: lid-pop 0.92s ease-out forwards;
+}
+
+.animate-character-pop {
+  animation: character-pop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-character-float {
+  animation: character-float 2.8s ease-in-out infinite;
+}
+
+.animate-coin-float {
+  animation: coin-float-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti {
+  animation: confetti-burst var(--dur, 0.95s) cubic-bezier(0.14, 0.78, 0.28, 1) forwards;
+}
+
+.animate-modal-rise {
+  animation: modal-rise 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 12s ease-in-out infinite;
+}
+
+.animate-gold-shimmer {
+  animation: gold-shimmer 2.2s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: boboko-pulse-ring 1.5s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-boboko-ready,
+  .animate-character-float,
+  .animate-cloud-drift,
+  .animate-gold-shimmer,
+  .animate-pulse-ring {
+    animation: none;
+  }
+  .stage-board {
+    transform: none;
+  }
+}

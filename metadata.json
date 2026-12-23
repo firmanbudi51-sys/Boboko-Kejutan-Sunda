@@ -1,0 +1,6 @@
+{
+  "name": "Boboko Kejutan: Ngobrol Sunda",
+  "description": "Game web 3D ringan bertema kampung Sunda untuk membuka boboko kejutan, mengoleksi karakter emas, dan belajar 10 percakapan bahasa Sunda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
