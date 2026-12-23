@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { BookOpen, Clock, Database, Music, RotateCcw, ScrollText, Trophy, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Clock, Music, RotateCcw, ScrollText, Trophy, Volume2, VolumeX } from 'lucide-react';
 import {
   AUTHOR_NAME,
   AWARDING_COIN_TARGET,
@@ -64,7 +64,6 @@ import { SlotCard, type FloatingPopup } from './components/SlotCard';
 import { ChatModal, type ActiveChatState } from './components/ChatModal';
 import { VictoryModal } from './components/VictoryModal';
 import { PhrasebookModal } from './components/PhrasebookModal';
-import { DatabaseModal } from './components/DatabaseModal';
 import { TokenGateScreen } from './components/TokenGateScreen';
 import { AwardingLontarModal } from './components/AwardingLontarModal';
 import { RankModal } from './components/RankModal';
@@ -77,7 +76,6 @@ export default function App() {
   const [confettiBySlot, setConfettiBySlot] = useState<Record<number, { seed: number; isGold: boolean }>>({});
   const [activeChat, setActiveChat] = useState<ActiveChatState | null>(null);
   const [showPhrasebook, setShowPhrasebook] = useState(false);
-  const [showDatabase, setShowDatabase] = useState(false);
   const [showAwarding, setShowAwarding] = useState(false);
   const [showRank, setShowRank] = useState(false);
   const [showVictory, setShowVictory] = useState(false);
@@ -294,7 +292,6 @@ export default function App() {
       openingTimersRef.current = [];
       setActiveChat(null);
       setShowPhrasebook(false);
-      setShowDatabase(false);
       setShowVictory(false);
       setGame((prev) => ({
         ...prev,
@@ -994,17 +991,6 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setShowDatabase(true)}
-              disabled={isTimeUp}
-              className="flex min-h-[38px] items-center gap-1 rounded-xl border border-[#8f6632]/35 bg-[#fffaf0] px-2 py-1.5 text-xs font-bold text-[#4a2f12] transition-colors hover:bg-[#f2e4c7] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0 sm:px-3 sm:text-sm"
-              aria-label="Buka database percakapan"
-            >
-              <Database className="h-4 w-4 text-emerald-700" />
-              <span className="hidden lg:inline">Database</span>
-            </button>
-
-            <button
-              type="button"
               onClick={() => setShowPhrasebook(true)}
               disabled={isTimeUp}
               className="flex min-h-[38px] items-center gap-1 rounded-xl border border-[#8f6632]/35 bg-[#fffaf0] px-2 py-1.5 text-xs font-bold text-[#4a2f12] transition-colors hover:bg-[#f2e4c7] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0 sm:px-3 sm:text-sm"
@@ -1370,25 +1356,6 @@ export default function App() {
           conversations={activeConversations}
           masteredIds={game.masteredIds}
           onClose={() => setShowPhrasebook(false)}
-        />
-      )}
-
-      {/* Modal Database Percakapan per Karakter */}
-      {showDatabase && (
-        <DatabaseModal
-          user={user}
-          authReady={authReady}
-          isUsingCloud={isUsingCloud}
-          loading={dbLoading}
-          conversations={activeConversations}
-          errorMsg={dbError}
-          onSignIn={() => void handleSignIn()}
-          onSignOut={() => void handleSignOut()}
-          onSeedDefaults={handleSeedDefaults}
-          onCreate={handleCreateConversation}
-          onUpdate={handleUpdateConversation}
-          onDelete={handleDeleteConversation}
-          onClose={() => setShowDatabase(false)}
         />
       )}
 
